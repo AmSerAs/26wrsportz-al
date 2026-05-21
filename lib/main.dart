@@ -11,7 +11,7 @@ class GreenFitApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'GreenFit',
+      title : 'GreenFit',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,
@@ -27,6 +27,7 @@ class GreenFitApp extends StatelessWidget {
   }
 }
 
+// слабке ворнінг сос, розібратися
 class MainScreen extends StatefulWidget {
   const MainScreen({Key? key}) : super(key: key);
 
@@ -51,6 +52,7 @@ class _MainScreenState extends State<MainScreen> {
     const ProfileScreen(),
   ];
 
+  // 6 помилок????? чому не оверлеп???
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -87,6 +89,7 @@ class _MainScreenState extends State<MainScreen> {
   }
 }
 
+//Для користувача
 class HomeScreen extends StatelessWidget {
   const HomeScreen({Key? key}) : super(key: key);
 
@@ -140,6 +143,7 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
+
                   children: const [
                     Icon(Icons.bolt, color: Colors.yellowAccent, size: 30),
                     SizedBox(width: 10),
@@ -147,8 +151,9 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 15),
-                const Text('Dein Eco-Status in diesem Monat:', style: TextStyle(color: Colors.grey, fontSize: 15)),
+                const Text('Dein Status in diesem Monat:', style: TextStyle(color: Colors.grey, fontSize: 15)),
                 const SizedBox(height: 15),
+
                 Stack(
                   children: [
                     Container(height: 30, width: double.infinity, decoration: BoxDecoration(color: Colors.grey.shade800, borderRadius: BorderRadius.circular(15))),
@@ -160,7 +165,7 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 20),
-                const Text('Noch 2.5 kWh bis zu deinem 5,00 € Rabatt! 🚀', style: TextStyle(color: Colors.greenAccent, fontWeight: FontWeight.bold, fontSize: 15)),
+                const Text('Noch 2.5 kWh bis zu deinem 5,00 € Rabatt!', style: TextStyle(color: Colors.greenAccent, fontWeight: FontWeight.bold, fontSize: 15)),
               ],
             ),
           ),
@@ -170,7 +175,7 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-
+// Які є ще ідеї для тренерів взагалі???? переглянути
 class KursScreen extends StatelessWidget {
   const KursScreen({Key? key}) : super(key: key);
 
@@ -188,9 +193,9 @@ class KursScreen extends StatelessWidget {
           Text(time, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.greenAccent)),
           const SizedBox(width: 20),
           Expanded(
-            child: Column(
+            child : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+              children : [
                 Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 5),
                 Text('Trainer: $trainer', style: const TextStyle(color: Colors.grey, fontSize: 14)),
@@ -201,9 +206,8 @@ class KursScreen extends StatelessWidget {
             children: [
               Text('$spots Plätze frei', style: const TextStyle(color: Colors.orangeAccent, fontSize: 12)),
               const SizedBox(height: 5),
-              ElevatedButton(
-                onPressed: () {},
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.green, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20))),
+              ElevatedButton( onPressed: () {},
+                style : ElevatedButton.styleFrom(backgroundColor: Colors.green, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20))),
                 child: const Text('Buchen'),
               )
             ],
@@ -265,10 +269,12 @@ class _EcoScreenState extends State<EcoScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Live Eco-Statistik 🌍', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+          const Text('Statistik 🌍', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
           const SizedBox(height: 10),
           const Text('So viel saubere Energie haben unsere Mitglieder diesen Monat im Studio Leipzig produziert:', style: TextStyle(color: Colors.grey, fontSize: 15)),
           const SizedBox(height: 30),
+
+// не знаю, спитати джіміні
 
           Container(
             width: double.infinity, padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 20),
@@ -299,7 +305,7 @@ class _EcoScreenState extends State<EcoScreen> {
                     children: [
                       const Icon(Icons.cloud_off, color: Colors.grey, size: 40),
                       const SizedBox(height: 10),
-                      // Живе значення CO2
+                      // co2 річ
                       Text('${co2Saved.toStringAsFixed(1)} kg', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white)),
                       const Text('CO₂ gespart', style: TextStyle(color: Colors.grey, fontSize: 12)),
                     ],
@@ -312,10 +318,10 @@ class _EcoScreenState extends State<EcoScreen> {
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(color: const Color(0xFF2D2D2D), borderRadius: BorderRadius.circular(15)),
                   child: Column(
-                    children: [
+                    children : [
                       const Icon(Icons.park, color: Colors.green, size: 40),
                       const SizedBox(height: 10),
-                      // Живе значення дерев
+                      // значення дерев
                       Text('$treesSaved', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white)),
                       const Text('Bäume gerettet', style: TextStyle(color: Colors.grey, fontSize: 12)),
                     ],
@@ -331,9 +337,9 @@ class _EcoScreenState extends State<EcoScreen> {
   }
 }
 
+// Профіль так
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({Key? key}) : super(key: key);
-
   @override
   Widget build(BuildContext context) {
     return ListView(
@@ -342,18 +348,18 @@ class ProfileScreen extends StatelessWidget {
         const Text('Dein Profil 👤', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
         const SizedBox(height: 30),
         
-        // Поточний тариф користувача
+        // тарифік
         Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(color: const Color(0xFF2D2D2D), borderRadius: BorderRadius.circular(15)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+            children : [
               const Text('Aktueller Tarif', style: TextStyle(color: Colors.grey, fontSize: 14)),
               const SizedBox(height: 10),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: const [
+                children : const [
                   Text('Green Basic', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white)),
                   Text('39,90 €', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.greenAccent)),
                 ],
@@ -376,25 +382,24 @@ class ProfileScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(15),
             border: Border.all(color: Colors.green, width: 2),
           ),
-          child: Row(
+          child : Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
+            children : [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: const [
                   Text('Green Premium', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                   SizedBox(height: 5),
-                  Text('Inkl. Kurse & Sauna', style: TextStyle(color: Colors.grey, fontSize: 13)),
+                  Text('Inkl. Kurse und Sauna', style: TextStyle(color: Colors.grey, fontSize: 13)),
                 ],
               ),
               Column(
                 children: [
                   const Text('64,90 €', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.greenAccent)),
                   const SizedBox(height: 5),
-                  ElevatedButton(
-                    onPressed: () {},
+                  ElevatedButton( onPressed: () {},
                     style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
-                    child: const Text('Upgrade'),
+                    child : const Text('Aktualisieren'),
                   )
                 ],
               )
@@ -421,11 +426,10 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
               Column(
-                children: [
+                children : [
                   const Text('74,90 €', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 5),
-                  ElevatedButton(
-                    onPressed: () {},
+                  ElevatedButton( onPressed: () {},
                     style: ElevatedButton.styleFrom(backgroundColor: Colors.grey.shade800),
                     child: const Text('Wechseln'),
                   )
